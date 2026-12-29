@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/mona-sans/wdth.css';
+
+/* Digits and the marks around them come from Archivo: open decimal points and figures of equal width, which Mona Sans lacks. */
+@font-face {
+  font-family: 'Figures'; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00D7, U+2212;
+}
+
+/* The look of the owner's other sites: Mona Sans, stretched wide for headings, white on near-black, thin lines, square corners. Only pictures are rounded.
+   Red is the line itself: the main button, the current page, how far you are. It never colours a word. */
+@theme {
+  --font-sans: 'Figures', 'Mona Sans Variable', -apple-system, system-ui, sans-serif;
+  --color-ground: #181818;
+  --color-surface: #202020;
+  --color-raised: #2c2c2c;
+  --color-line: #363636;
+  --color-field: #666666;
+  --color-ink: #ffffff;
+  --color-soft: #b4b4b4;
+  --color-faint: #969696;
+  --color-action: #da291c;
+  --color-action-active: #b01e0a;
+  --color-focus: #f6e500;
+  --color-good: #2fb574;
+  --color-warn: #d9a13b;
+  --color-danger: #ff7a6e;
+  --text-xl: 26px;
+  --text-xl--line-height: 1.15;
+  --text-title: clamp(34px, 5.6vw, 84px);
+  --text-title--line-height: 1;
+  --radius-cover: 14px;
+  --radius-still: 9px;
+  --ease-drive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: var(--ease-drive);
+  --animate-arrive: arrive 0.7s var(--ease-drive) both;
+  --animate-fade: fade 0.35s ease both;
+  --animate-grow: grow 0.32s var(--ease-drive) backwards;
+
+  @keyframes arrive { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes grow { from { opacity: 0; scale: 0.72; } }
+}
+
+@layer base {
+  /* Covers: --across is how many stand next to each other in a grid. Strips show the same number, except on a phone, where a cut-off one shows that there is more. */
+  :root { --gutter: clamp(20px, 4vw, 72px); --bar: 4rem; --gap: 14px; --across: 2; --card: 10.25rem; }
+  [data-cards='compact'] { --card: 8.25rem; }
+  [data-cards='large'] { --card: 13rem; }
+  @media (min-width: 40rem) {
+    :root { --across: 4; --card: calc((100% - (var(--across) - 1) * var(--gap)) / var(--across)); }
+    [data-cards='compact'] { --across: 5; }
+    [data-cards='large'] { --across: 3; }
+  }
+  @media (min-width: 64rem) {
+    :root { --gap: 20px; --across: 5; }
+    [data-cards='compact'] { --across: 7; }
+    [data-cards='large'] { --across: 4; }
+  }
+  /* A computer always shows six, however narrow its window. Touch screens need covers big enough for a finger. */
+  @media (min-width: 72rem), (min-width: 40rem) and (pointer: fine) {
+    :root { --across: 6; }
+    [data-cards='compact'] { --across: 8; }
+    [data-cards='large'] { --across: 4; }
+  }
+
+  html { background: var(--color-ground); color: var(--color-ink); scrollbar-color: var(--color-field) transparent; scroll-padding-top: calc(var(--bar) + 1rem); -webkit-font-smoothing: antialiased; }
+  body { min-height: 100dvh; overflow-x: clip; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, [role='button'], select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  ::selection { background: var(--color-action); color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+  [data-motion='reduced'] *, [data-motion='reduced'] ::before, [data-motion='reduced'] ::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Wide lettering for headings. */
+@utility display { font-stretch: 125%; font-weight: 500; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: normal; }
+/* The two lines under a cover, sized by its width. Years are set in Mona Sans too, not in the figures used for tables. */
+@utility cover-title { font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: clamp(13.5px, 6px + 6cqi, 17px); line-height: 1.25; font-weight: 600; font-stretch: 112%; letter-spacing: -0.015em; font-variant-numeric: normal; }
+@utility cover-note { font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: clamp(12.5px, 5.5px + 5cqi, 15px); line-height: 1.35; font-stretch: 106%; color: var(--color-soft); font-variant-numeric: normal; }
+/* Buttons and tabs. */
+@utility caps { font-size: 12px; line-height: 1; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; }
+@utility link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-faint); text-underline-offset: 4px; &:hover { text-decoration-color: var(--color-action); } }
+@utility control {
+  height: 44px; width: 100%; padding-inline: 12px; background: transparent; border: 1px solid var(--color-field); color: var(--color-ink); font-size: 15px;
+  &:hover:not(:disabled) { border-color: var(--color-ink); }
+  &:focus-visible { outline-offset: -1px; }
+  &::placeholder { color: var(--color-faint); }
+  /* Smaller text makes an iPhone zoom in on the field. */
+  @media (max-width: 40rem) { height: 48px; font-size: 16px; }
+}
+@utility gutter { padding-inline: var(--gutter); }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* ---------- Movement ---------- */
+
+/* Headings rise word by word from behind the line they stand on (see Lift). The clipped box is a little taller than the letters, so tails like g and y are not cut. */
+.lift > span { display: inline-block; vertical-align: top; overflow: clip; padding: 0.08em 0.06em 0.24em; margin: -0.08em -0.06em -0.24em; }
+.lift > span > span { display: inline-block; animation: lift 1s var(--ease-drive) both; animation-delay: calc(var(--i) * 80ms); }
+@keyframes lift { from { translate: 0 118%; } }
+
+/* How far the page has been scrolled, along the bottom of the top bar. Empty where there is nothing to scroll. */
+.scrolled { display: none; scale: 0 1; transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scrolled { display: block; animation: scrolled linear both; animation-timeline: scroll(root); }
+    [data-motion='reduced'] .scrolled { display: none; }
+  }
+}
+@keyframes scrolled { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes fill { from { scale: 0 1; } }
+@keyframes slide { from { translate: 2rem 0; opacity: 0; } }
+
+/* Messages hang from the top bar, covering its scroll line with their own. Pages without a bar show them as a box below the title. */
+.messages { position: fixed; inset: calc(var(--bar) - 2px) 0 auto; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.message {
+  --edge: var(--color-faint); pointer-events: auto; position: relative; display: flex; align-items: center; gap: 16px; min-height: 58px; padding: 8px var(--gutter) 11px;
+  background: var(--color-ground); box-shadow: 0 14px 28px -14px rgb(0 0 0 / 0.5); clip-path: inset(0 0 -40px); animation: message 0.46s var(--ease-drive); transition: clip-path 0.24s ease-in;
+}
+.message[data-tone='good'] { --edge: var(--color-good); }
+.message[data-tone='problem'] { --edge: var(--color-warn); }
+.message[data-leaving] { clip-path: inset(0 0 100%); }
+.message-text { animation: message-text 0.62s var(--ease-drive); }
+.message-line { position: absolute; inset: auto 0 0; height: 3px; background: var(--edge); transform-origin: left; animation: drain linear forwards; }
+[data-bar='none'] .messages { inset: 5rem auto auto max(1rem, env(safe-area-inset-left)); width: max-content; max-width: min(40rem, calc(100vw - 2rem)); }
+[data-bar='none'] .message { padding-inline: 20px 16px; }
+@keyframes message { from { clip-path: inset(0 0 100%); } }
+@keyframes message-text { from { opacity: 0; translate: 0 -18px; } }
+@keyframes drain { to { scale: 0 1; } }
+
+/* ---------- Video ---------- */
+
+/* Only seen where the browser shows the video alone, as on iPhones. Elsewhere the player draws them. */
+::cue { background: rgb(0 0 0 / 0.62); color: #fff; font-family: 'Figures', 'Mona Sans Variable', system-ui, sans-serif; }

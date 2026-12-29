@@ -1,0 +1,33 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sofiflix-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // The worker has no public address. The Pages project reaches it through a
+  // service binding, so the site and the API share one origin.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    // Comma-separated origins allowed besides the site itself. Leave empty in production.
+    "ALLOWED_ORIGINS": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sofiflix",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The real ids are in .cloudflare.json, which is not committed. The scripts put them in when something goes online.
+      "preview_database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // One object per room of people watching together. SQLite-backed ones are part of the free plan.
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "WatchRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WatchRoom"] }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "00000000000000000000000000000000", "preview_id": "00000000000000000000000000000000" }],
+  "ratelimits": [
+    { "name": "API_LIMITER", "namespace_id": "4101", "simple": { "limit": 300, "period": 60 } },
+    { "name": "RESOLVE_LIMITER", "namespace_id": "4102", "simple": { "limit": 40, "period": 60 } }
+  ]
+}

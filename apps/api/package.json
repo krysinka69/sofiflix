@@ -1,0 +1,20 @@
+{
+  "name": "@sofiflix/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
+    "dev:fixtures": "wrangler d1 migrations apply sofiflix --local --persist-to .wrangler/samples && wrangler dev --persist-to .wrangler/samples --port 8787 --ip 127.0.0.1 --var TMDB_API_BASE:http://127.0.0.1:8799/3 --var TMDB_ACCESS_TOKEN:fixture-token-not-a-real-key --define PREMIUMIZE_STAND_IN:\"'http://127.0.0.1:8799/premiumize'\"",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "db:migrate:local": "wrangler d1 migrations apply sofiflix --local",
+    "db:migrate:remote": "wrangler d1 migrations apply sofiflix --remote",
+    "typecheck": "tsc -p tsconfig.json && tsc -p test/tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sofiflix/shared": "*",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  }
+}

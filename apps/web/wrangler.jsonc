@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sofiflix",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./dist",
+  // functions/api/[[path]].ts hands every /api request to the worker through this.
+  "services": [{ "binding": "API", "service": "sofiflix-api" }]
+}

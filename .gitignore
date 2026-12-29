@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.wrangler/
+# The ids and address of your own copy online.
+.cloudflare.json
+wrangler.online.jsonc
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+*.log
+.DS_Store
+*.tsbuildinfo
+worker-configuration.d.ts

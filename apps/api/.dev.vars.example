@@ -1,0 +1,19 @@
+# Copy to .dev.vars for local development, or run: npm run setup:local
+# In production these are Cloudflare Secrets. See README.md.
+
+# The password you sign in with. At least 10 characters.
+OWNER_PASSWORD=""
+
+# 32 random bytes, base64. Encrypts stored provider keys and playback references.
+#   openssl rand -base64 32
+ENCRYPTION_KEY=""
+
+# TMDB "API Read Access Token" (or the shorter v3 API key).
+# Optional: it can also be entered in Settings, where it is stored encrypted.
+TMDB_ACCESS_TOKEN=""
+
+# The Vite dev server runs on its own port, so it has to be allowed here.
+ALLOWED_ORIGINS="http://127.0.0.1:5173,http://localhost:5173"
+
+# Accept Stremio add-ons running on this computer (http://127.0.0.1:…). Never set this in production.
+ALLOW_LOCAL_ADDONS=true

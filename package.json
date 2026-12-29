@@ -1,0 +1,37 @@
+{
+  "name": "sofiflix",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w @sofiflix/api\" \"npm run dev -w @sofiflix/web\"",
+    "dev:fixtures": "concurrently -k -n samples,api,web -c magenta,yellow,cyan \"node tools/fixtures/server.mjs\" \"npm run dev:fixtures -w @sofiflix/api\" \"npm run dev -w @sofiflix/web\"",
+    "example-addon": "node tools/example-addon/server.mjs",
+    "db:migrate:local": "npm run db:migrate:local -w @sofiflix/api",
+    "db:migrate:remote": "npm run db:migrate:remote -w @sofiflix/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build -w @sofiflix/api && npm run build -w @sofiflix/web",
+    "preview": "npm run build -w @sofiflix/web && npm exec -w @sofiflix/web -- wrangler pages dev --port 8788 --ip 127.0.0.1",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "setup:local": "node scripts/setup-local.mjs",
+    "setup:cloudflare": "node scripts/setup-cloudflare.mjs",
+    "copy:online": "node scripts/copy-online.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
